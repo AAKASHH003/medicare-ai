@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare AI – Smart Health & Wellness Assistant</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d'
+            },
+            tealAccent: '#0d9488',
+            pulseGreen: '#10b981',
+            alertRed: '#ef4444',
+            darkSurface: '#0f172a',
+            darkCard: '#1e293b'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .pulse-dot { animation: pulseGlow 1.8s infinite; }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 9999px; }
+    .dark .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #334155; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #printableArea, #printableArea * { visibility: visible !important; }
+      #printableArea { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 20px; }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-darkSurface dark:text-slate-100 transition-colors duration-200 antialiased min-h-screen">
+
+  <!-- ================= 1. WELCOME & LANGUAGE SELECTION VIEW ================= -->
+  <div id="welcomeView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-brand-900 via-brand-800 to-teal-900">
+    <div class="w-full max-w-lg bg-white dark:bg-darkCard rounded-3xl shadow-2xl p-8 border border-slate-100 dark:border-slate-800 text-center space-y-6">
+      
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-brand-500/10 text-brand-600 dark:text-brand-400 mb-2">
+        <i class="fa-solid fa-hand-holding-medical text-4xl"></i>
+      </div>
+
+      <div>
+        <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Welcome to MediCare AI</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Daily Health, Mood Wellness & Student Care Assistant</p>
+      </div>
+
+      <div class="space-y-3 pt-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-tealAccent">Choose Your Language / மொழியைத் தேர்ந்தெடுக்கவும்</p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left text-sm font-semibold">
+          <button type="button" onclick="selectLanguage('ta')" class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-slate-800 flex items-center justify-between transition">
+            <span>🇮🇳 தமிழ் (Tamil)</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+          
+          <button type="button" onclick="selectLanguage('tanglish')" class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-slate-800 flex items-center justify-between transition">
+            <span>🗣️ Tanglish (Tamil + English)</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+
+          <button type="button" onclick="selectLanguage('en')" class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-slate-800 flex items-center justify-between transition">
+            <span>🌐 English</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+
+          <button type="button" onclick="selectLanguage('ml')" class="p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-slate-800 flex items-center justify-between transition">
+            <span>🌴 മലയാളം (Malayalam)</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+
+          <button type="button" onclick="selectLanguage('kn')" class="sm:col-span-2 p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-slate-800 flex items-center justify-between transition">
+            <span>🚩 ಕನ್ನಡ (Kannada)</span>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+        </div>
+      </div>
+      
+      <p class="text-[11px] text-slate-400">Select language for home remedies & health advice.</p>
+    </div>
+  </div>
+
+  <!-- ================= 2. USER AUTH VIEW ================= -->
+  <div id="authView" class="hidden min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-brand-900 via-brand-800 to-teal-900">
+    <div class="w-full max-w-md bg-white dark:bg-darkCard rounded-3xl shadow-2xl p-8 border border-slate-100 dark:border-slate-800 transition-all">
+      
+      <div class="flex items-center justify-between mb-4">
+        <button type="button" onclick="goBackToWelcome()" class="text-xs text-brand-600 dark:text-brand-400 font-bold hover:underline flex items-center gap-1">
+          <i class="fa-solid fa-arrow-left"></i> Change Language
+        </button>
+        <span id="selectedLangBadge" class="text-[11px] font-bold uppercase tracking-wider bg-brand-500/10 text-brand-600 dark:text-brand-400 px-2.5 py-1 rounded-full">English</span>
+      </div>
+
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 mb-3">
+          <i class="fa-solid fa-user-graduate text-3xl"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">MediCare AI</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Authorized Student & Admin Login</p>
+      </div>
+
+      <div id="authAlert" class="hidden mb-4 p-3 rounded-xl text-xs flex items-center gap-2"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1" id="lblInputName">
+            <i class="fa-solid fa-user text-brand-500 mr-1"></i> Student Full Name
+          </label>
+          <input type="text" id="loginName" required placeholder="e.g. AAKASHH S" class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none transition" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1" id="lblInputDob">
+            <i class="fa-solid fa-calendar-day text-brand-500 mr-1"></i> Date of Birth (DOB)
+          </label>
+          <input type="date" id="loginDob" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none transition" />
+          <p class="text-[11px] text-slate-400 mt-1">Must match registered 63-student record.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+            <i class="fa-solid fa-building-columns text-brand-500 mr-1"></i> Department
+          </label>
+          <select id="loginDepartment" required class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white text-sm font-semibold focus:ring-2 focus:ring-brand-500 outline-none transition">
+            <option value="Medical Electronics">Medical Electronics</option>
+            <option value="CSE (Computer Science)">CSE (Computer Science)</option>
+            <option value="ECE (Electronics & Comm)">ECE (Electronics & Comm)</option>
+            <option value="EEE (Electrical & Electronics)">EEE (Electrical & Electronics)</option>
+            <option value="Mechanical Engineering">Mechanical Engineering</option>
+            <option value="Biomedical Engineering">Biomedical Engineering</option>
+            <option value="Information Technology">Information Technology</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-tealAccent text-white font-bold text-sm shadow-lg shadow-brand-500/25 hover:opacity-95 active:scale-[0.99] transition">
+          Access Health Care Desk <i class="fa-solid fa-arrow-right-to-bracket ml-2"></i>
+        </button>
+      </form>
+
+      <!-- Quick Demo Selectors -->
+      <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 text-center">Quick Demo Selectors (From 63 Students)</p>
+        <div class="flex flex-wrap gap-2 justify-center">
+          <button type="button" onclick="fillQuickDemo('AAKASHH S', '2007-12-31', 'Medical Electronics')" class="px-2.5 py-1 text-[11px] rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold text-slate-600 dark:text-slate-300 transition">
+            1. Aakashh S (Admin)
+          </button>
+          <button type="button" onclick="fillQuickDemo('BAIRAVI A', '2008-05-17', 'Medical Electronics')" class="px-2.5 py-1 text-[11px] rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold text-slate-600 dark:text-slate-300 transition">
+            2. Bairavi A
+          </button>
+          <button type="button" onclick="fillQuickDemo('HARISH P', '2008-07-04', 'Medical Electronics')" class="px-2.5 py-1 text-[11px] rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold text-slate-600 dark:text-slate-300 transition">
+            17. Harish P
+          </button>
+          <button type="button" onclick="fillQuickDemo('YUVASRI T', '2007-09-20', 'Medical Electronics')" class="px-2.5 py-1 text-[11px] rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold text-slate-600 dark:text-slate-300 transition">
+            63. Yuvasri T
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= 3. MAIN APPLICATION VIEW ================= -->
+  <div id="appView" class="hidden min-h-screen flex flex-col md:flex-row">
+
+    <!-- Mobile Header -->
+    <header class="md:hidden flex items-center justify-between p-4 bg-white dark:bg-darkCard border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 flex items-center justify-center">
+          <i class="fa-solid fa-heart-pulse text-lg"></i>
+        </div>
+        <span class="font-bold text-slate-900 dark:text-white">MediCare AI</span>
+      </div>
+      <button type="button" onclick="toggleMobileSidebar()" class="p-2 text-slate-600 dark:text-slate-300">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-white dark:bg-darkCard border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out">
+      <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-tealAccent text-white flex items-center justify-center shadow-md shadow-brand-500/20">
+          <i class="fa-solid fa-laptop-medical text-lg"></i>
+        </div>
+        <div>
+          <h2 class="font-bold text-slate-900 dark:text-white text-base leading-tight">MediCare AI</h2>
+          <span class="text-[11px] text-tealAccent font-semibold tracking-wide uppercase">Wellness Portal</span>
+        </div>
+      </div>
+
+      <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar text-sm font-medium">
+        <button type="button" onclick="switchTab('dashboard')" class="nav-item active-nav flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition bg-brand-500 text-white" data-target="dashboard">
+          <i class="fa-solid fa-house-medical w-5 text-center"></i> <span>Home Dashboard</span>
+        </button>
+        <button type="button" onclick="switchTab('aiCureDesk')" class="nav-item flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-target="aiCureDesk">
+          <i class="fa-solid fa-brain w-5 text-center text-tealAccent"></i> <span>AI Doctor & Cures</span>
+          <span class="ml-auto text-[10px] bg-brand-500/10 text-brand-600 dark:text-brand-400 font-bold px-2 py-0.5 rounded-full">AI 2.4</span>
+        </button>
+        <button type="button" onclick="switchTab('wellnessGuides')" class="nav-item flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-target="wellnessGuides">
+          <i class="fa-solid fa-book-medical w-5 text-center text-amber-500"></i> <span>10 Core Wellness Guides</span>
+        </button>
+        <button type="button" onclick="switchTab('medicines')" class="nav-item flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-target="medicines">
+          <i class="fa-solid fa-pills w-5 text-center"></i> <span>Medicine Reminder</span>
+          <span id="medPendingCountBadge" class="ml-auto text-[10px] bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button type="button" onclick="switchTab('emergency')" class="nav-item flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20" data-target="emergency">
+          <i class="fa-solid fa-triangle-exclamation w-5 text-center"></i> <span>Emergency SOS</span>
+        </button>
+        <button type="button" onclick="switchTab('profile')" class="nav-item flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-target="profile">
+          <i class="fa-solid fa-id-card-clip w-5 text-center"></i> <span>Patient Profile</span>
+        </button>
+        <button type="button" onclick="switchTab('reports')" class="nav-item flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-target="reports">
+          <i class="fa-solid fa-file-medical w-5 text-center"></i> <span>My Wellness Report</span>
+        </button>
+        
+        <!-- ADMIN ONLY TABS (AAKASHH S ONLY) -->
+        <button type="button" id="adminReportsTabBtn" onclick="switchTab('adminMasterReports')" class="hidden nav-item flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-target="adminMasterReports">
+          <i class="fa-solid fa-folder-tree w-5 text-center text-tealAccent"></i> <span>All Student Reports</span>
+          <span id="adminReportsCountBadge" class="ml-auto text-[10px] bg-tealAccent text-white font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+
+        <button type="button" id="adminTabBtn" onclick="switchTab('adminTracker')" class="hidden nav-item flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-target="adminTracker">
+          <i class="fa-solid fa-shield-halved w-5 text-center text-amber-500"></i> <span>Admin Login Hub</span>
+          <span id="adminLiveCountBadge" class="ml-auto text-[10px] bg-red-500 text-white font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        
+        <button type="button" onclick="switchTab('settings')" class="nav-item flex items-center gap-3 w-full px-3 py-2.5 rounded-xl transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" data-target="settings">
+          <i class="fa-solid fa-gear w-5 text-center"></i> <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="relative">
+              <img id="sidebarAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-slate-700" />
+              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-pulseGreen rounded-full ring-2 ring-white dark:ring-darkCard"></span>
+            </div>
+            <div class="leading-tight truncate max-w-[90px]">
+              <p id="sidebarPatientName" class="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">Patient</p>
+              <p id="sidebarPatientRole" class="text-[10px] text-slate-400 font-mono">User</p>
+            </div>
+          </div>
+          <button type="button" onclick="handleLogout()" title="Logout" class="p-2 text-slate-400 hover:text-red-500 transition">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50 dark:bg-darkSurface">
+
+      <!-- Topbar Header -->
+      <header class="hidden md:flex items-center justify-between px-8 py-4 bg-white dark:bg-darkCard border-b border-slate-200 dark:border-slate-800 z-10">
+        <div class="flex items-center gap-3">
+          <h2 id="currentTabTitle" class="text-xl font-extrabold text-slate-900 dark:text-white">Dashboard Overview</h2>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span> System Live & Active
+          </span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="text-right text-xs text-slate-500 dark:text-slate-400">
+            <p id="topbarClock" class="font-mono font-bold text-slate-700 dark:text-slate-200">12:00:00 PM</p>
+            <p id="topbarLangBadge" class="font-bold text-brand-600 uppercase">Lang: English</p>
+          </div>
+
+          <button type="button" onclick="triggerEmergencyAlert('Direct SOS Topbar Trigger')" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl flex items-center gap-2 shadow-md shadow-red-500/20 active:scale-95 transition">
+            <i class="fa-solid fa-triangle-exclamation"></i> SOS Trigger
+          </button>
+
+          <button type="button" onclick="toggleDarkMode()" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i id="themeToggleIcon" class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Content -->
+      <div class="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar space-y-6">
+
+        <!-- 1. DASHBOARD TAB -->
+        <section id="tab-dashboard" class="tab-content block space-y-6">
+          <div class="bg-gradient-to-r from-brand-700 via-brand-800 to-teal-800 text-white rounded-3xl p-6 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">
+              <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <img id="dashAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&auto=format&fit=crop&q=80" alt="Patient" class="w-16 h-16 rounded-2xl object-cover border-2 border-white/40 shadow-md" />
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 id="dashPatientName" class="text-xl font-extrabold tracking-tight">Patient Name</h3>
+                    <span id="dashPatientRoleBadge" class="text-xs bg-white/20 px-2 py-0.5 rounded-md font-mono">#USER</span>
+                  </div>
+                  <p class="text-xs text-brand-100 mt-1">
+                    DOB: <span id="dashDob" class="font-bold text-white">--</span> &bull;
+                    Age: <span id="dashAge" class="font-bold text-white">--</span> Yrs &bull; 
+                    Dept: <span id="dashDept" class="font-bold text-white">--</span> &bull; 
+                    Lang: <span id="dashLang" class="font-bold text-white">--</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="switchTab('aiCureDesk')" class="px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md rounded-xl text-xs font-semibold transition flex items-center gap-2">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Ask AI Doctor
+                </button>
+                <button type="button" onclick="switchTab('profile')" class="px-4 py-2 bg-tealAccent hover:bg-teal-600 rounded-xl text-xs font-bold shadow-lg transition">
+                  Edit Profile <i class="fa-solid fa-user-pen ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Patient Name</span>
+                <span class="w-8 h-8 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center text-sm"><i class="fa-solid fa-user"></i></span>
+              </div>
+              <div class="text-lg font-extrabold text-slate-900 dark:text-white truncate" id="cardPatientName">--</div>
+              <p class="text-xs text-slate-400 mt-1">Verified student record</p>
+            </div>
+
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">DOB & Auto Age</span>
+                <span class="w-8 h-8 rounded-xl bg-tealAccent/10 text-tealAccent flex items-center justify-center text-sm"><i class="fa-solid fa-cake-candles"></i></span>
+              </div>
+              <div class="text-base font-extrabold text-slate-900 dark:text-white" id="cardPatientDobAge">--</div>
+              <p class="text-xs text-emerald-500 mt-1 font-semibold"><i class="fa-solid fa-check"></i> Exact Calculated Age</p>
+            </div>
+
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Department</span>
+                <span class="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center text-sm"><i class="fa-solid fa-building-columns"></i></span>
+              </div>
+              <div class="text-base font-extrabold text-slate-900 dark:text-white truncate" id="cardPatientDept">--</div>
+              <p class="text-xs text-slate-400 mt-1">Selected Stream</p>
+            </div>
+
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">System Role</span>
+                <span class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-sm"><i class="fa-solid fa-shield-halved"></i></span>
+              </div>
+              <div class="text-lg font-extrabold text-slate-900 dark:text-white" id="cardPatientRole">User</div>
+              <p class="text-xs text-slate-400 mt-1 font-semibold" id="cardPatientRoleDesc">Standard User Access</p>
+            </div>
+          </div>
+
+          <!-- Quick Action Desk -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-bold text-slate-900 dark:text-white">AI Health & Mood Assistant Direct Desk</h4>
+                  <p class="text-xs text-slate-400">Tell how you feel right now and get instant cures</p>
+                </div>
+                <button type="button" onclick="switchTab('aiCureDesk')" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition">
+                  Open AI Care Hub <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+              </div>
+
+              <div class="p-6 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-slate-100 dark:border-slate-800 text-center space-y-3">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-teal-500/10 text-teal-600 flex items-center justify-center text-2xl">
+                  <i class="fa-solid fa-comments"></i>
+                </div>
+                <h5 class="text-sm font-bold text-slate-900 dark:text-white">Have a headache, stress, or body fatigue?</h5>
+                <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                  Express your thoughts in Tamil, English, Tanglish, Malayalam, or Kannada. Our AI understands your specific question to suggest remedies.
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bg-gradient-to-br from-red-500 to-rose-600 text-white p-6 rounded-3xl shadow-lg relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full">Emergency Safety</span>
+                  <i class="fa-solid fa-tower-broadcast animate-pulse"></i>
+                </div>
+                <h4 class="text-lg font-extrabold mt-3">Need Instant Help / SOS?</h4>
+                <p class="text-xs text-red-100 mt-1">Triggers immediate alerts with GPS coordinates.</p>
+                <button type="button" onclick="switchTab('emergency')" class="mt-4 w-full py-2.5 bg-white text-red-600 hover:bg-red-50 rounded-xl text-xs font-bold shadow transition">
+                  Open SOS Emergency Panel
+                </button>
+              </div>
+
+              <div class="bg-white dark:bg-darkCard p-5 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400">Medicine Reminders</h5>
+                  <button type="button" onclick="openAddMedicineModal()" class="text-xs text-brand-600 font-bold hover:underline">+ Add</button>
+                </div>
+                <div id="dashMedList" class="space-y-2"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. AI CURE DESK TAB -->
+        <section id="tab-aiCureDesk" class="tab-content hidden space-y-6">
+          <div class="bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-2xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center text-lg font-bold">
+                <i class="fa-solid fa-user-nurse"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">AI Health & Remedy Consultation Desk</h3>
+                <p class="text-xs text-slate-400">Tell your exact problem, mood, or symptoms in any language to get instant question-specific remedies.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Problem Input -->
+            <div class="lg:col-span-6 bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+              <div>
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">Describe Your Problem or Symptoms</h4>
+                <p class="text-xs text-slate-400">Type what you are facing or click quick pills:</p>
+              </div>
+
+              <!-- Quick Symptom Tags -->
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" onclick="setQuickInput('Headache and eye strain due to screen')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold transition">
+                  Headache
+                </button>
+                <button type="button" onclick="setQuickInput('I cannot concentrate and lack focus in studies')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold transition">
+                  Lack of Focus
+                </button>
+                <button type="button" onclick="setQuickInput('Severe stomach burning sensation and acidity')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold transition">
+                  Stomach Acidity
+                </button>
+                <button type="button" onclick="setQuickInput('I am overthinking about exams and future')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold transition">
+                  Overthinking
+                </button>
+                <button type="button" onclick="setQuickInput('Cannot sleep at night, feeling restless')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold transition">
+                  Insomnia (தூக்கமின்மை)
+                </button>
+                <button type="button" onclick="setQuickInput('I feel very lonely and isolated in college')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold transition">
+                  Loneliness
+                </button>
+                <button type="button" onclick="setQuickInput('I get angry very quickly and lose control')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 hover:text-brand-600 font-semibold transition">
+                  Anger Issues
+                </button>
+              </div>
+
+              <form onsubmit="handleProblemDiagnosis(event)" class="space-y-3">
+                <textarea id="problemInputText" rows="4" required placeholder="E.g., Enakku thalavali irukku, padikka focus panna mudiyala, exam bayama irukku..." class="w-full p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white text-xs font-semibold outline-none focus:ring-2 focus:ring-brand-500 transition"></textarea>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-tealAccent text-white font-bold text-xs shadow-lg shadow-brand-500/20 hover:opacity-95 transition">
+                  <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Get AI Diagnosis & Home Remedies
+                </button>
+              </form>
+            </div>
+
+            <!-- Right: AI Solution Output & Post-Remedy Feedback -->
+            <div class="lg:col-span-6 bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <h4 class="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-kit-medical text-tealAccent"></i> Recommended Care & Home Remedies
+                  </h4>
+                  <span id="aiStatusBadge" class="text-[10px] font-bold bg-emerald-500/10 text-emerald-600 px-2 py-0.5 rounded-full">Ready</span>
+                </div>
+
+                <div id="aiResponseContainer" class="mt-4 text-xs text-slate-600 dark:text-slate-300 space-y-3 leading-relaxed">
+                  <div class="p-6 text-center text-slate-400 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+                    <i class="fa-solid fa-stethoscope text-3xl mb-2 text-slate-300"></i>
+                    <p>Describe your issue on the left to get instant natural remedies tailored specifically to your problem in your chosen language.</p>
+                  </div>
+                </div>
+
+                <!-- POST-REMEDY FEEDBACK SUBMISSION SECTION -->
+                <div id="feedbackSection" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
+                  <h5 class="font-bold text-xs text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                    <i class="fa-solid fa-comment-dots text-brand-600"></i> Share Your Feedback / How are you feeling now?
+                  </h5>
+                  <p class="text-[11px] text-slate-400">Your feedback will be automatically compiled into your personal Wellness Report for download.</p>
+                  
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Current Condition</label>
+                      <select id="userStatusAfterRemedy" class="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold">
+                        <option value="Much Better / Relieved">Much Better / Relieved</option>
+                        <option value="Slightly Improved">Slightly Improved</option>
+                        <option value="Resting / Following Remedies">Resting / Following Remedies</option>
+                        <option value="Unchanged / Need Doctor Consultation">Unchanged / Need Doctor Consultation</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Feedback Notes</label>
+                      <input type="text" id="userFeedbackNotes" placeholder="e.g. Headache reduced after drinking water" class="w-full p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs" />
+                    </div>
+                  </div>
+
+                  <button type="button" onclick="submitFeedbackAndGenerateReport()" class="w-full py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-file-signature"></i> Save Feedback & Generate Downloadable Report
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-3 bg-brand-50 dark:bg-slate-900/80 rounded-2xl text-[11px] text-brand-800 dark:text-brand-300 flex items-start gap-2 border border-brand-100 dark:border-slate-800">
+                <i class="fa-solid fa-circle-info text-brand-600 mt-0.5"></i>
+                <span><strong>Medical Disclaimer:</strong> These are AI-suggested first-aid and lifestyle home remedies. If symptoms persist beyond 48 hours, please visit a doctor.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 10 CORE WELLNESS GUIDES TAB (10 POINTS EACH) -->
+        <section id="tab-wellnessGuides" class="tab-content hidden space-y-6">
+          <div class="bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">10 Core Mental Wellness & Self-Care Guides</h3>
+            <p class="text-xs text-slate-400">Complete reference library with 10 actionable, non-clinical steps for every major mental wellness area.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="topicsContainer"></div>
+        </section>
+
+        <!-- 4. MEDICINE REMINDER TAB -->
+        <section id="tab-medicines" class="tab-content hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Prescription & Medicine Schedule</h3>
+              <p class="text-xs text-slate-400">Daily tablet reminders (Optional: Add only if needed)</p>
+            </div>
+            <button type="button" onclick="openAddMedicineModal()" class="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow-md shadow-brand-500/20 transition flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i> Add New Medicine
+            </button>
+          </div>
+
+          <div id="medicinesListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- 5. EMERGENCY SOS TAB -->
+        <section id="tab-emergency" class="tab-content hidden space-y-6">
+          <div class="bg-white dark:bg-darkCard p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm text-center space-y-6">
+            <div class="max-w-md mx-auto">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-500/10 text-red-600">EMERGENCY DISPATCH HUB</span>
+              <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">Emergency Response System</h3>
+              <p class="text-xs text-slate-400 mt-1">Pressing below broadcasts an immediate emergency signal to your registered guardian contact.</p>
+            </div>
+
+            <div class="py-6 flex justify-center">
+              <button type="button" onclick="triggerEmergencyAlert('Manual Panic SOS Pressed')" class="w-48 h-48 rounded-full bg-gradient-to-tr from-red-600 to-rose-500 text-white text-2xl font-black shadow-2xl flex flex-col items-center justify-center gap-2 active:scale-95 transition">
+                <i class="fa-solid fa-tower-broadcast text-4xl"></i>
+                <span>EMERGENCY<br>SOS</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto text-left text-xs">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+                <p class="font-bold text-slate-700 dark:text-slate-300 mb-2"><i class="fa-solid fa-phone-volume text-brand-500 mr-2"></i> Primary Emergency Contact</p>
+                <p class="font-semibold text-slate-900 dark:text-white" id="emergContactName">Parent / Guardian</p>
+                <p class="text-slate-500" id="emergContactPhone">+91 98400 00000</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+                <p class="font-bold text-slate-700 dark:text-slate-300 mb-2"><i class="fa-solid fa-location-dot text-red-500 mr-2"></i> GPS Location Coordinates</p>
+                <p class="font-semibold text-slate-900 dark:text-white font-mono">13.0827° N, 80.2707° E</p>
+                <p class="text-slate-500">Medical Center / Campus Block</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. PATIENT PROFILE TAB -->
+        <section id="tab-profile" class="tab-content hidden space-y-6">
+          <div class="bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Patient Profile Details</h3>
+                <p class="text-xs text-slate-400">Manage your name, date of birth, and emergency contacts</p>
+              </div>
+              <button type="button" onclick="savePatientProfile()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow transition flex items-center gap-2">
+                <i class="fa-solid fa-floppy-disk"></i> Save Profile
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-4 text-center space-y-4">
+                <div class="relative inline-block">
+                  <img id="profileImgPreview" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80" alt="Profile" class="w-32 h-32 rounded-3xl object-cover border-4 border-slate-100 dark:border-slate-800 shadow-lg mx-auto" />
+                  <label class="absolute bottom-0 right-0 p-2.5 bg-brand-600 text-white rounded-2xl cursor-pointer hover:bg-brand-700 shadow-md transition">
+                    <i class="fa-solid fa-camera"></i>
+                    <input type="file" accept="image/*" class="hidden" onchange="previewProfileImage(event)" />
+                  </label>
+                </div>
+                <div>
+                  <h4 id="profileDisplayName" class="font-extrabold text-slate-900 dark:text-white text-base">Patient Name</h4>
+                  <p id="profileDisplayId" class="text-xs text-slate-400 font-mono">Role: Verified</p>
+                </div>
+              </div>
+
+              <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <label class="block font-bold text-slate-500 uppercase tracking-wider mb-1">Full Name</label>
+                  <input type="text" id="profName" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-500 uppercase tracking-wider mb-1">Date of Birth (DOB)</label>
+                  <input type="date" id="profDob" onchange="handleDobChangeInProfile()" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-500 uppercase tracking-wider mb-1">Age (Auto-Calculated)</label>
+                  <input type="number" id="profAge" readonly class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold outline-none cursor-not-allowed" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-500 uppercase tracking-wider mb-1">Department</label>
+                  <input type="text" id="profDept" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-500 uppercase tracking-wider mb-1">Emergency Contact Person</label>
+                  <input type="text" id="profEmergName" placeholder="e.g. Parent / Guardian" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block font-bold text-slate-500 uppercase tracking-wider mb-1">Emergency Contact Phone</label>
+                  <input type="text" id="profEmergPhone" placeholder="e.g. +91 98765 43210" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 font-semibold text-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. REPORTS TAB (INDIVIDUAL / FRESH REPORT) -->
+        <section id="tab-reports" class="tab-content hidden space-y-6">
+          <div class="flex items-center justify-between bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Personalized Wellness Summary Report</h3>
+              <p class="text-xs text-slate-400">Complete documentation of symptoms, AI remedies, and your follow-up feedback</p>
+            </div>
+            <button type="button" onclick="printHealthReport()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow flex items-center gap-2">
+              <i class="fa-solid fa-print"></i> Print / Download PDF
+            </button>
+          </div>
+
+          <div id="printableArea" class="bg-white text-slate-900 p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b pb-6 border-slate-200">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-brand-600 text-white rounded-2xl flex items-center justify-center text-xl">
+                  <i class="fa-solid fa-hospital"></i>
+                </div>
+                <div>
+                  <h2 class="text-xl font-extrabold text-brand-900">MediCare AI Wellness Consultation Report</h2>
+                  <p class="text-xs text-slate-500">Autonomous Health & Mind Wellness Follow-up</p>
+                </div>
+              </div>
+              <div class="text-right text-xs text-slate-500">
+                <p>Generated: <span id="reportGenDate" class="font-bold text-slate-800"></span></p>
+                <p>Report Ref: <span id="reportRefCode" class="font-mono font-bold">#REP-2026-MED</span></p>
+              </div>
+            </div>
+
+            <!-- Patient Identification Info -->
+            <div class="grid grid-cols-4 gap-4 p-4 bg-slate-50 rounded-2xl text-xs">
+              <div>
+                <span class="text-slate-400 block font-bold">Patient Name</span>
+                <span id="repName" class="font-extrabold text-slate-800 text-sm">--</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block font-bold">Date of Birth & Age</span>
+                <span id="repDobAge" class="font-extrabold text-slate-800 text-sm">--</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block font-bold">Department</span>
+                <span id="repDept" class="font-extrabold text-slate-800 text-sm">--</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block font-bold">Language Setting</span>
+                <span id="repLang" class="font-extrabold text-brand-600 text-sm">English</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Section: Reported Health Issue & AI Remedies -->
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 text-xs space-y-2">
+              <h5 class="font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-notes-medical text-brand-600"></i> Reported Condition & AI Diagnosis
+              </h5>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                <div>
+                  <span class="text-slate-400 block font-semibold">User Query / Complaint:</span>
+                  <p id="repUserQuery" class="font-semibold text-slate-800 italic mt-0.5">No complaint logged yet. Enter your problem in the AI Care Desk.</p>
+                </div>
+                <div>
+                  <span class="text-slate-400 block font-semibold">AI Recommended Action:</span>
+                  <p id="repAiPrescription" class="text-slate-700 leading-relaxed mt-0.5">Hydration, regular sleep, and balanced lifestyle.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic Section: User Follow-up Feedback & Status -->
+            <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-100 text-xs space-y-2">
+              <h5 class="font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-check text-emerald-600"></i> Follow-up Status & User Feedback
+              </h5>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                <div>
+                  <span class="text-emerald-700 block font-semibold">Condition After Remedy:</span>
+                  <p id="repPostStatus" class="font-extrabold text-emerald-900 text-sm mt-0.5">Not Logged Yet</p>
+                </div>
+                <div>
+                  <span class="text-emerald-700 block font-semibold">Patient Experience Notes:</span>
+                  <p id="repUserNotes" class="text-emerald-800 leading-relaxed mt-0.5">No feedback notes submitted yet.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t pt-4 border-slate-200 text-center text-[10px] text-slate-400">
+              MediCare AI Autonomous Wellness &bull; Designed for Student & Community Wellness
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. ADMIN MASTER ALL STUDENT REPORTS TAB (AAKASHH ONLY) -->
+        <section id="tab-adminMasterReports" class="tab-content hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-tealAccent/10 text-tealAccent uppercase tracking-wide">Master Records</span>
+                <h3 class="text-xl font-black text-slate-900 dark:text-white">All Students Medical & Wellness Reports Hub</h3>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Centralized dashboard showing what each student reported, AI recommendations, and their current feedback.</p>
+            </div>
+
+            <button type="button" onclick="clearAdminReports()" class="px-4 py-2 rounded-xl bg-red-500/10 text-red-600 hover:bg-red-500/20 font-bold text-xs transition">
+              <i class="fa-solid fa-trash mr-1"></i> Clear All Reports
+            </button>
+          </div>
+
+          <div class="bg-white dark:bg-darkCard rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden p-6">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-900/50 text-slate-400 uppercase font-bold tracking-wider">
+                  <tr>
+                    <th class="p-3">#</th>
+                    <th class="p-3">Student Name</th>
+                    <th class="p-3">Age / Dept</th>
+                    <th class="p-3">Reported Problem</th>
+                    <th class="p-3">AI Advice</th>
+                    <th class="p-3">Current Status</th>
+                    <th class="p-3">Student Feedback</th>
+                    <th class="p-3">Date</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAllReportsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 font-medium"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. ADMIN LOGIN TRACKER TAB (AAKASHH ONLY) -->
+        <section id="tab-adminTracker" class="tab-content hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-500/10 text-amber-600 uppercase tracking-wide">Admin Command</span>
+                <h3 class="text-xl font-black text-slate-900 dark:text-white">Real-Time User Login Telemetry Hub</h3>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Tracks who logged into this website with their Name, DOB, Age, and Department (Admin logins are excluded).</p>
+            </div>
+
+            <button type="button" onclick="clearAdminLogs()" class="px-4 py-2 rounded-xl bg-red-500/10 text-red-600 hover:bg-red-500/20 font-bold text-xs transition">
+              <i class="fa-solid fa-trash mr-1"></i> Clear All Login Records
+            </button>
+          </div>
+
+          <div class="bg-white dark:bg-darkCard rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden p-6">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 dark:bg-slate-900/50 text-slate-400 uppercase font-bold tracking-wider">
+                  <tr>
+                    <th class="p-3">#</th>
+                    <th class="p-3">User Name</th>
+                    <th class="p-3">DOB</th>
+                    <th class="p-3">Calculated Age</th>
+                    <th class="p-3">Department</th>
+                    <th class="p-3">Selected Language</th>
+                    <th class="p-3">Login Exact Timestamp</th>
+                    <th class="p-3">Role</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLoginTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 font-medium"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. SETTINGS TAB -->
+        <section id="tab-settings" class="tab-content hidden space-y-6">
+          <div class="bg-white dark:bg-darkCard p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-6">
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">System Settings & Preferences</h3>
+
+            <div class="space-y-4 divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+              <div class="flex items-center justify-between pt-4">
+                <div>
+                  <p class="font-bold text-slate-800 dark:text-slate-200">Theme Appearance</p>
+                  <p class="text-xs text-slate-400">Toggle dark and light modes</p>
+                </div>
+                <button type="button" onclick="toggleDarkMode()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold text-xs text-slate-700 dark:text-slate-200">
+                  Switch Theme
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between pt-4">
+                <div>
+                  <p class="font-bold text-slate-800 dark:text-slate-200">Change Language Mode</p>
+                  <p class="text-xs text-slate-400">Switch to Tamil, Tanglish, Malayalam, Kannada, or English</p>
+                </div>
+                <button type="button" onclick="goBackToWelcome()" class="px-4 py-2 rounded-xl bg-brand-500/10 text-brand-600 font-bold text-xs transition">
+                  Change Language
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between pt-4">
+                <div>
+                  <p class="font-bold text-slate-800 dark:text-slate-200">End Session</p>
+                  <p class="text-xs text-slate-400">Log out of the current portal account</p>
+                </div>
+                <button type="button" onclick="handleLogout()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs transition">
+                  Logout <i class="fa-solid fa-right-from-bracket ml-1.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT MEDICINE -->
+  <div id="medicineModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-darkCard w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-100 dark:border-slate-800">
+      <div class="flex items-center justify-between mb-4">
+        <h4 id="medModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Add Scheduled Medicine</h4>
+        <button type="button" onclick="closeMedicineModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <form id="medicineForm" onsubmit="handleSaveMedicine(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="medEditId" value="" />
+        <div>
+          <label class="block font-bold text-slate-500 mb-1">Medicine Name</label>
+          <input type="text" id="medName" placeholder="e.g. Paracetamol / Vitamin C" required class="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white font-semibold outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-500 mb-1">Dosage</label>
+            <input type="text" id="medDosage" placeholder="e.g. 500mg" required class="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white font-semibold outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-500 mb-1">Scheduled Time</label>
+            <input type="time" id="medTime" required class="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white font-semibold outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-500 mb-1">Frequency</label>
+          <select id="medFrequency" class="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-white font-semibold outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="Daily (Morning & Night)">Daily (Morning & Night)</option>
+            <option value="Once Daily (Morning)">Once Daily (Morning)</option>
+            <option value="Once Daily (Night)">Once Daily (Night)</option>
+            <option value="After Food - As Needed">After Food - As Needed</option>
+          </select>
+        </div>
+
+        <div class="pt-3 flex gap-2">
+          <button type="button" onclick="closeMedicineModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-semibold text-slate-600 dark:text-slate-300">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow">Save Medicine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EMERGENCY SOS -->
+  <div id="sosModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-red-950/80 backdrop-blur-md">
+    <div class="bg-white dark:bg-darkCard w-full max-w-md rounded-3xl p-8 shadow-2xl border-2 border-red-500 text-center space-y-4">
+      <div class="w-20 h-20 mx-auto rounded-full bg-red-500/10 text-red-500 flex items-center justify-center text-4xl pulse-dot">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-2xl font-black text-red-600">CRITICAL ALERT TRIGGERED</h3>
+      <p id="sosModalMessage" class="text-xs text-slate-600 dark:text-slate-300"></p>
+      <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900 text-xs font-mono text-slate-700 dark:text-slate-300">
+        Broadcasting Location: 13.0827° N, 80.2707° E
+      </div>
+      <button type="button" onclick="dismissEmergencyAlert()" class="w-full py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold text-xs hover:opacity-90 transition">
+        Dismiss / False Alarm
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    // 63 STUDENTS PRE-LOADED AUTHENTICATION REGISTRY WITH GENDER
+    const STUDENTS_RAW_DATA = [
+      { sl: 1, name: "AAKASHH S", dob: "2007-12-31", gender: "male" },
+      { sl: 2, name: "BAIRAVI A", dob: "2008-05-17", gender: "female" },
+      { sl: 3, name: "BAVANA SREE S", dob: "2007-12-30", gender: "female" },
+      { sl: 4, name: "DEEXITHA L", dob: "2006-05-22", gender: "female" },
+      { sl: 5, name: "DEVAVARSHINI M A", dob: "2008-05-21", gender: "female" },
+      { sl: 6, name: "DHANALAKSHMI K", dob: "2008-03-30", gender: "female" },
+      { sl: 7, name: "DHANIYASRI S", dob: "2007-09-25", gender: "female" },
+      { sl: 8, name: "DHARSHANA K P", dob: "2007-12-26", gender: "female" },
+      { sl: 9, name: "DHARSHINI C", dob: "2008-02-26", gender: "female" },
+      { sl: 10, name: "DHARSHSHINI S", dob: "2008-03-25", gender: "female" },
+      { sl: 11, name: "DIVYA R", dob: "2007-11-10", gender: "female" },
+      { sl: 12, name: "ELAMUKIL J", dob: "2008-02-18", gender: "female" },
+      { sl: 13, name: "GAYATHRI J", dob: "2007-04-21", gender: "female" },
+      { sl: 14, name: "GOBIKA N", dob: "2007-06-18", gender: "female" },
+      { sl: 15, name: "HARI KISHOR S", dob: "2008-07-19", gender: "male" },
+      { sl: 16, name: "HARINI P", dob: "2008-07-04", gender: "female" },
+      { sl: 17, name: "HARISH P", dob: "2008-07-04", gender: "male" },
+      { sl: 18, name: "HARISH S", dob: "2008-03-16", gender: "male" },
+      { sl: 19, name: "HARISHMA M", dob: "2008-03-28", gender: "female" },
+      { sl: 20, name: "HARITHA E", dob: "2008-02-19", gender: "female" },
+      { sl: 21, name: "HARIVARDHAN P", dob: "2007-09-06", gender: "male" },
+      { sl: 22, name: "HESAVARTHINI B", dob: "2007-11-29", gender: "female" },
+      { sl: 23, name: "INIYA S", dob: "2008-07-15", gender: "female" },
+      { sl: 24, name: "JANARITHIK J", dob: "2007-09-22", gender: "male" },
+      { sl: 25, name: "JEEVA V", dob: "2008-03-04", gender: "male" },
+      { sl: 26, name: "JEEVANANDHAN M", dob: "2008-02-05", gender: "male" },
+      { sl: 27, name: "JEEVIKA R", dob: "2007-09-23", gender: "female" },
+      { sl: 28, name: "JOTHI MINMINI S", dob: "2008-08-03", gender: "female" },
+      { sl: 29, name: "KANIMOZHI P", dob: "2008-05-26", gender: "female" },
+      { sl: 30, name: "KANISHKA K", dob: "2008-05-26", gender: "female" },
+      { sl: 31, name: "KANITHA V", dob: "2008-03-05", gender: "female" },
+      { sl: 32, name: "KARTHIKEYAN A", dob: "2008-06-22", gender: "male" },
+      { sl: 33, name: "KATHEEJA HILLMIYA A", dob: "2007-07-26", gender: "female" },
+      { sl: 34, name: "KRISHNA SANKAR P", dob: "2007-08-27", gender: "male" },
+      { sl: 35, name: "MADHUMITHA S", dob: "2007-09-10", gender: "female" },
+      { sl: 36, name: "MADHUSRI A", dob: "2007-11-03", gender: "female" },
+      { sl: 37, name: "MANISA B", dob: "2007-09-10", gender: "female" },
+      { sl: 38, name: "MRIDULA S", dob: "2007-12-28", gender: "female" },
+      { sl: 39, name: "MYTHILI A", dob: "2007-11-02", gender: "female" },
+      { sl: 40, name: "MYTHILI V", dob: "2006-09-19", gender: "female" },
+      { sl: 41, name: "NANDHINI S", dob: "2008-07-14", gender: "female" },
+      { sl: 42, name: "NILAVARASU D", dob: "2008-10-04", gender: "male" },
+      { sl: 43, name: "NIRSHINTHA J", dob: "2007-10-15", gender: "female" },
+      { sl: 44, name: "PRAKASH A", dob: "2008-01-26", gender: "male" },
+      { sl: 45, name: "PRIYA S", dob: "2008-05-22", gender: "female" },
+      { sl: 46, name: "PUNITHA P", dob: "2008-06-18", gender: "female" },
+      { sl: 47, name: "RAKSHITHA U S", dob: "2007-09-15", gender: "female" },
+      { sl: 48, name: "RENUGAPRIYA C", dob: "2007-08-19", gender: "female" },
+      { sl: 49, name: "SANJAY R A", dob: "2008-07-23", gender: "male" },
+      { sl: 50, name: "SARAVANAPRIYA S", dob: "2008-09-17", gender: "female" },
+      { sl: 51, name: "SAVITHA S", dob: "2007-10-25", gender: "female" },
+      { sl: 52, name: "SENEGA P", dob: "2007-12-21", gender: "female" },
+      { sl: 53, name: "SINDHUNATHI D D", dob: "2007-01-31", gender: "female" },
+      { sl: 54, name: "SIVARAJ S", dob: "2007-11-19", gender: "male" },
+      { sl: 55, name: "SREE MATI M M", dob: "2008-02-10", gender: "female" },
+      { sl: 56, name: "SRIKA K", dob: "2007-09-26", gender: "female" },
+      { sl: 57, name: "SRINEVASAN V", dob: "2007-03-28", gender: "male" },
+      { sl: 58, name: "SUDHARSAN RAAJHAN V S", dob: "2007-09-01", gender: "male" },
+      { sl: 59, name: "THANDAPANI S", dob: "2006-09-26", gender: "male" },
+      { sl: 60, name: "THILAGAVATHI S", dob: "2008-09-05", gender: "female" },
+      { sl: 61, name: "VINOLAYAA A", dob: "2008-02-15", gender: "female" },
+      { sl: 62, name: "VISHNUPRIYA S", dob: "2008-03-13", gender: "female" },
+      { sl: 63, name: "YUVASRI T", dob: "2007-09-20", gender: "female" }
+    ];
+
+    const BOY_AVATAR = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&auto=format&fit=crop&q=80";
+    const GIRL_AVATAR = "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80";
+
+    // 10 COMPREHENSIVE MENTAL WELLNESS TOPICS (10 POINTS EACH)
+    const WELLNESS_TOPICS = [
+      {
+        id: "stress",
+        icon: "fa-brain",
+        color: "text-brand-600 bg-brand-50",
+        title: "1. Stress Management",
+        points: [
+          "Practice deep breathing exercises (e.g. 4-7-8 breathing) daily.",
+          "Incorporate a 5–10 minute short meditation in the morning.",
+          "Schedule deliberate, timer-based study or work breaks.",
+          "Listen to relaxing music or ambient sounds during rest.",
+          "Maintain daily journaling to express and untangle thoughts.",
+          "Stick to a regular sleep routine to prevent burnout.",
+          "Engage in light physical activity or a 15-minute brisk walk.",
+          "Practice time management: divide large tasks into small chunks.",
+          "Talk to someone you trust about what is bothering you.",
+          "Seek professional counsellor support if stress feels persistent."
+        ]
+      },
+      {
+        id: "anxiety",
+        icon: "fa-shield-halved",
+        color: "text-sky-600 bg-sky-50",
+        title: "2. Anxiety & Worry",
+        points: [
+          "Practice slow breathing exercises to calm the nervous system.",
+          "Do mindfulness meditation to anchor in the present moment.",
+          "Identify and write down specific worry triggers.",
+          "Break overwhelming tasks into small, manageable action steps.",
+          "Reduce excessive screen time and social media doomscrolling.",
+          "Maintain a predictable daily routine for stability.",
+          "Write down your thoughts in a worry journal before bed.",
+          "Spend quality time with supportive and uplifting people.",
+          "Practice 5-4-3-2-1 sensory grounding techniques.",
+          "Talk to a mental-health professional when worries feel uncontrollable."
+        ]
+      },
+      {
+        id: "sleep",
+        icon: "fa-moon",
+        color: "text-purple-600 bg-purple-50",
+        title: "3. Sleep Problems",
+        points: [
+          "Maintain a consistent sleep and wake time every day.",
+          "Establish a 30-minute relaxation routine before heading to bed.",
+          "Reduce late-night screen and blue light exposure.",
+          "Keep your bedroom dark, quiet, and comfortably cool.",
+          "Avoid studying or coding continuously on the bed at night.",
+          "Try gentle body-scan breathing or progressive muscle relaxation.",
+          "Keep a simple sleep diary to note patterns.",
+          "Get sufficient daytime sunlight exposure and physical movement.",
+          "Avoid caffeine, heavy meals, or energy drinks late in the evening.",
+          "Seek professional advice if sleep issues persist for weeks."
+        ]
+      },
+      {
+        id: "lowmood",
+        icon: "fa-sun",
+        color: "text-amber-600 bg-amber-50",
+        title: "4. Low Mood",
+        points: [
+          "Talk openly with trusted friends or mentors.",
+          "Engage in small enjoyable activities (music, sketching, gaming).",
+          "Spend 20 minutes outdoors in natural sunlight.",
+          "Maintain a simple, structured daily routine.",
+          "Practice self-kindness and mindfulness meditation.",
+          "Listen to calming or uplifting instrumental music.",
+          "Journal your feelings honestly without self-judgment.",
+          "Stay socially connected instead of complete isolation.",
+          "Focus on completing one small, achievable task at a time.",
+          "Seek professional counselling support if low mood continues."
+        ]
+      },
+      {
+        id: "focus",
+        icon: "fa-bullseye",
+        color: "text-indigo-600 bg-indigo-50",
+        title: "5. Lack of Focus",
+        points: [
+          "Use short study sessions (25-min Pomodoro focus blocks).",
+          "Take regular 5-minute screen-free breaks.",
+          "Remove study-desk clutter and visual distractions.",
+          "Make a simple priority list of top 3 daily tasks.",
+          "Keep your smartphone in another room during study hours.",
+          "Practice 2 minutes of mindful breath counting before reading.",
+          "Get 7-8 hours of sleep to improve cognitive retention.",
+          "Stay well hydrated with clean water throughout the day.",
+          "Tackle complex subjects during your peak morning energy.",
+          "Ask for academic guidance or mentorship when stuck."
+        ]
+      },
+      {
+        id: "anger",
+        icon: "fa-fire-flame-curved",
+        color: "text-rose-600 bg-rose-50",
+        title: "6. Anger Management",
+        points: [
+          "Pause and take a 10-count before reacting in arguments.",
+          "Take slow, deep diaphragmatic breaths.",
+          "Step away from the triggering situation temporarily.",
+          "Identify the underlying trigger (fatigue, disrespect, stress).",
+          "Express your feelings calmly using 'I' statements.",
+          "Write down your frustration privately to vent safely.",
+          "Engage in vigorous physical exercise or running.",
+          "Practice muscle relaxation for jaw and shoulders.",
+          "Discuss the situation later with a calm, trusted person.",
+          "Seek professional guidance if anger feels hard to control."
+        ]
+      },
+      {
+        id: "overthinking",
+        icon: "fa-arrows-split-up-and-left",
+        color: "text-cyan-600 bg-cyan-50",
+        title: "7. Overthinking",
+        points: [
+          "Write down looping thoughts to empty your mind.",
+          "Actively separate verifiable facts from imagined assumptions.",
+          "Focus strictly on what is within your direct control.",
+          "Practice mindfulness to anchor back to the present.",
+          "Take a 5-minute walk and observe your physical surroundings.",
+          "Talk your thoughts out loud with a trusted person.",
+          "Avoid repeatedly checking results, marks, or messages.",
+          "Maintain a clear daily schedule to avoid idle rumination.",
+          "Immerse yourself in active hobbies (drawing, coding, sports).",
+          "Consider counselling if thought loops disrupt daily life."
+        ]
+      },
+      {
+        id: "pressure",
+        icon: "fa-graduation-cap",
+        color: "text-emerald-600 bg-emerald-50",
+        title: "8. Academic / Work Pressure",
+        points: [
+          "Create a realistic, balanced timetable with built-in rest.",
+          "Divide large semester projects into small weekly milestones.",
+          "Take regular breaks to avoid mental exhaustion.",
+          "Avoid last-minute cramming through consistent review.",
+          "Protect your sleep hours during exam deadlines.",
+          "Talk with professors, teachers, or mentors early.",
+          "Practice daily relaxation techniques alongside studies.",
+          "Keep expectations realistic and celebrate small progress.",
+          "Dedicate weekly time to non-academic hobbies.",
+          "Seek institutional counselling if workload feels overwhelming."
+        ]
+      },
+      {
+        id: "loneliness",
+        icon: "fa-people-arrows",
+        color: "text-teal-600 bg-teal-50",
+        title: "9. Loneliness & Social Isolation",
+        points: [
+          "Reach out to an old friend with a brief text or call.",
+          "Spend casual time in shared family or campus common areas.",
+          "Join college clubs, hackathons, or sports teams.",
+          "Participate in hobby groups or book clubs.",
+          "Spend time outdoors in parks or public libraries.",
+          "Volunteer for community or campus events.",
+          "Maintain regular communication with family.",
+          "Practice self-care without self-blame.",
+          "Speak with a trusted adult, professor, or mentor.",
+          "Consider professional support if feelings of isolation persist."
+        ]
+      },
+      {
+        id: "therapy",
+        icon: "fa-user-doctor",
+        color: "text-blue-600 bg-blue-50",
+        title: "10. Therapy & Professional Help",
+        points: [
+          "Professional counselling provides confidential, objective guidance.",
+          "Psychologists offer evidence-based therapy (e.g. CBT).",
+          "Psychiatrist consultation is appropriate when medical evaluation is needed.",
+          "Campus and school counsellors are accessible for student guidance.",
+          "Trusted adults and mentors provide a strong life safety net.",
+          "Family support systems play a key role in emotional recovery.",
+          "Mental-health education helps recognize when help is needed.",
+          "Regular follow-up ensures sustainable long-term wellness.",
+          "Building a personal support network keeps you resilient.",
+          "Seek immediate emergency helpline support if you feel unsafe."
+        ]
+      }
+    ];
+
+    // Accurate age calculation
+    function calculateAge(dobStr) {
+      if (!dobStr) return 19;
+      const dob = new Date(dobStr);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+      return age > 0 ? age : 19;
+    }
+
+    // Name Normalizer
+    function normalizeName(str) {
+      return (str || '')
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    let currentSelectedLanguage = 'en';
+    let currentSessionUser = null;
+
+    // Fresh individual consultation state for active user
+    let userActiveConsultation = {
+      query: "",
+      aiAdvice: "",
+      postStatus: "",
+      userNotes: "",
+      hasReport: false
+    };
+
+    const LANG_LABELS = {
+      ta: "தமிழ் (Tamil)",
+      tanglish: "Tanglish",
+      en: "English",
+      ml: "മലയാളം (Malayalam)",
+      kn: "ಕನ್ನಡ (Kannada)"
+    };
+
+    function selectLanguage(langCode) {
+      currentSelectedLanguage = langCode;
+      localStorage.setItem('medicare_lang', langCode);
+
+      document.getElementById('welcomeView').classList.add('hidden');
+      document.getElementById('authView').classList.remove('hidden');
+
+      document.getElementById('selectedLangBadge').textContent = LANG_LABELS[langCode];
+
+      if(langCode === 'ta') {
+        document.getElementById('lblInputName').innerHTML = `<i class="fa-solid fa-user text-brand-500 mr-1"></i> மாணவர் பெயர்`;
+        document.getElementById('lblInputDob').innerHTML = `<i class="fa-solid fa-calendar-day text-brand-500 mr-1"></i> பிறந்த தேதி (DOB)`;
+      } else if(langCode === 'tanglish') {
+        document.getElementById('lblInputName').innerHTML = `<i class="fa-solid fa-user text-brand-500 mr-1"></i> Unga Full Name`;
+        document.getElementById('lblInputDob').innerHTML = `<i class="fa-solid fa-calendar-day text-brand-500 mr-1"></i> Date of Birth (DOB)`;
+      }
+    }
+
+    function goBackToWelcome() {
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('welcomeView').classList.remove('hidden');
+    }
+
+    function fillQuickDemo(name, dob, dept) {
+      document.getElementById('loginName').value = name;
+      document.getElementById('loginDob').value = dob;
+      document.getElementById('loginDepartment').value = dept;
+    }
+
+    /* STRICT LOGIN HANDLER - 63 STUDENTS ONLY */
+    function handleLogin(e) {
+      e.preventDefault();
+      const enteredName = document.getElementById('loginName').value.trim();
+      const enteredDob = document.getElementById('loginDob').value.trim();
+      const enteredDept = document.getElementById('loginDepartment').value;
+      const alertBox = document.getElementById('authAlert');
+
+      if (!enteredName || !enteredDob) return;
+
+      const normEntered = normalizeName(enteredName);
+
+      // Match against 63 students strictly
+      const matchedStudent = STUDENTS_RAW_DATA.find(s => {
+        const normStudent = normalizeName(s.name);
+        return (normStudent === normEntered || normStudent.startsWith(normEntered) || normEntered.startsWith(normStudent)) && (s.dob === enteredDob);
+      });
+
+      if (!matchedStudent) {
+        alertBox.className = "mb-4 p-3 rounded-xl text-xs bg-rose-500/10 text-rose-600 border border-rose-500/20";
+        alertBox.innerHTML = `<i class='fa-solid fa-circle-xmark mr-1'></i> <b>Access Denied:</b> Name or DOB does not match any registered student in our 63-member database. Check list spelling.`;
+        alertBox.classList.remove('hidden');
+        return;
+      }
+
+      const calculatedAge = calculateAge(enteredDob);
+
+      // STRICT ADMIN: Only Aakashh
+      const isAdmin = (normEntered.includes("AAKASHH"));
+      const avatarUrl = matchedStudent.gender === 'female' ? GIRL_AVATAR : BOY_AVATAR;
+
+      const now = new Date();
+      const formattedTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const formattedDate = now.toLocaleDateString('en-GB');
+      const timestamp = `${formattedDate} at ${formattedTime}`;
+
+      currentSessionUser = {
+        name: matchedStudent.name,
+        dob: matchedStudent.dob,
+        age: calculatedAge,
+        gender: matchedStudent.gender,
+        department: enteredDept,
+        role: isAdmin ? "Super Admin" : "Patient",
+        lang: currentSelectedLanguage,
+        loginTime: timestamp,
+        avatar: avatarUrl,
+        emergencyContactName: "Parent / Guardian",
+        emergencyContactPhone: "+91 98400 00000",
+        medicines: []
+      };
+
+      localStorage.setItem('medicare_active_session', JSON.stringify(currentSessionUser));
+
+      // SAVE TO ADMIN LOGIN TRACKER ONLY IF THE USER IS NOT ADMIN
+      if (!isAdmin) {
+        saveAdminLoginLog(currentSessionUser);
+      }
+
+      alertBox.className = "mb-4 p-3 rounded-xl text-xs bg-emerald-500/10 text-emerald-600 border border-emerald-500/20";
+      alertBox.innerHTML = `<i class='fa-solid fa-circle-check mr-1'></i> Verified: Welcome, <b>${currentSessionUser.name}</b> (${currentSessionUser.department})!`;
+      alertBox.classList.remove('hidden');
+
+      setTimeout(() => {
+        showApp();
+        alertBox.classList.add('hidden');
+      }, 300);
+    }
+
+    function saveAdminLoginLog(user) {
+      let logs = JSON.parse(localStorage.getItem('medicare_admin_login_logs')) || [];
+      logs.unshift({
+        name: user.name,
+        dob: user.dob,
+        age: user.age,
+        department: user.department,
+        lang: LANG_LABELS[user.lang] || user.lang,
+        loginTime: user.loginTime,
+        role: user.role
+      });
+      localStorage.setItem('medicare_admin_login_logs', JSON.stringify(logs));
+    }
+
+    function showApp() {
+      document.getElementById('welcomeView').classList.add('hidden');
+      document.getElementById('authView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+
+      syncCurrentUserData();
+      renderWellnessTopics();
+      renderAdminLogs();
+      renderAdminMasterReports();
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('medicare_active_session');
+      currentSessionUser = null;
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('welcomeView').classList.remove('hidden');
+    }
+
+    function syncCurrentUserData() {
+      if (!currentSessionUser) return;
+
+      const isAdmin = (currentSessionUser.role === "Super Admin");
+
+      // ADMIN TAB VISIBILITY: ONLY SHOWN IF AAKASHH
+      const adminBtn = document.getElementById('adminTabBtn');
+      const adminReportsBtn = document.getElementById('adminReportsTabBtn');
+
+      if (adminBtn && adminReportsBtn) {
+        if (isAdmin) {
+          adminBtn.classList.remove('hidden');
+          adminReportsBtn.classList.remove('hidden');
+        } else {
+          adminBtn.classList.add('hidden');
+          adminReportsBtn.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('dashPatientName').textContent = currentSessionUser.name;
+      document.getElementById('dashDob').textContent = currentSessionUser.dob;
+      document.getElementById('dashAge').textContent = currentSessionUser.age;
+      document.getElementById('dashDept').textContent = currentSessionUser.department;
+      document.getElementById('dashLang').textContent = LANG_LABELS[currentSessionUser.lang] || currentSessionUser.lang;
+      document.getElementById('topbarLangBadge').textContent = `Lang: ${LANG_LABELS[currentSessionUser.lang] || currentSessionUser.lang}`;
+      document.getElementById('dashPatientRoleBadge').textContent = isAdmin ? "#SUPER-ADMIN" : "#USER";
+
+      document.getElementById('cardPatientName').textContent = currentSessionUser.name;
+      document.getElementById('cardPatientDobAge').textContent = `${currentSessionUser.dob} (${currentSessionUser.age} Yrs)`;
+      document.getElementById('cardPatientDept').textContent = currentSessionUser.department;
+      document.getElementById('cardPatientRole').textContent = currentSessionUser.role;
+      document.getElementById('cardPatientRoleDesc').textContent = isAdmin ? "Live Login Tracker Enabled" : "Standard User Access";
+
+      document.getElementById('sidebarPatientName').textContent = currentSessionUser.name;
+      document.getElementById('sidebarPatientRole').textContent = currentSessionUser.role;
+      document.getElementById('sidebarAvatar').src = currentSessionUser.avatar;
+      document.getElementById('dashAvatar').src = currentSessionUser.avatar;
+
+      document.getElementById('profName').value = currentSessionUser.name;
+      document.getElementById('profDob').value = currentSessionUser.dob;
+      document.getElementById('profAge').value = currentSessionUser.age;
+      document.getElementById('profDept').value = currentSessionUser.department;
+      document.getElementById('profEmergName').value = currentSessionUser.emergencyContactName;
+      document.getElementById('profEmergPhone').value = currentSessionUser.emergencyContactPhone;
+      document.getElementById('profileDisplayName').textContent = currentSessionUser.name;
+      document.getElementById('profileDisplayId').textContent = `Role: ${currentSessionUser.role}`;
+      document.getElementById('profileImgPreview').src = currentSessionUser.avatar;
+
+      document.getElementById('emergContactName').textContent = currentSessionUser.emergencyContactName;
+      document.getElementById('emergContactPhone').textContent = currentSessionUser.emergencyContactPhone;
+
+      // Sync Reports Tab
+      document.getElementById('repName').textContent = currentSessionUser.name;
+      document.getElementById('repDobAge').textContent = `${currentSessionUser.dob} (${currentSessionUser.age} Yrs)`;
+      document.getElementById('repDept').textContent = currentSessionUser.department;
+      document.getElementById('repLang').textContent = LANG_LABELS[currentSessionUser.lang] || currentSessionUser.lang;
+      document.getElementById('reportGenDate').textContent = new Date().toLocaleDateString('en-GB');
+
+      // USER ISOLATED REPORT: Load only this student's saved consultation
+      const savedUserReport = JSON.parse(localStorage.getItem(`medicare_user_report_${currentSessionUser.name}`));
+      if (savedUserReport && savedUserReport.hasReport) {
+        userActiveConsultation = savedUserReport;
+      } else {
+        // Fresh state if this user never submitted a report
+        userActiveConsultation = {
+          query: "",
+          aiAdvice: "",
+          postStatus: "",
+          userNotes: "",
+          hasReport: false
+        };
+      }
+      updateReportFields();
+
+      renderMedicines();
+    }
+
+    function updateReportFields() {
+      if (userActiveConsultation.hasReport) {
+        document.getElementById('repUserQuery').textContent = `"${userActiveConsultation.query}"`;
+        document.getElementById('repAiPrescription').textContent = userActiveConsultation.aiAdvice;
+        document.getElementById('repPostStatus').textContent = userActiveConsultation.postStatus;
+        document.getElementById('repUserNotes').textContent = userActiveConsultation.userNotes || "Remedies applied successfully.";
+      } else {
+        document.getElementById('repUserQuery').textContent = "No symptom or problem logged yet. Please enter your query in the AI Care Desk.";
+        document.getElementById('repAiPrescription').textContent = "Awaiting symptom consultation.";
+        document.getElementById('repPostStatus').textContent = "Fresh Session / No Report Generated";
+        document.getElementById('repUserNotes').textContent = "No feedback submitted.";
+      }
+    }
+
+    function handleDobChangeInProfile() {
+      const dobVal = document.getElementById('profDob').value;
+      if (dobVal) {
+        document.getElementById('profAge').value = calculateAge(dobVal);
+      }
+    }
+
+    function savePatientProfile() {
+      if (!currentSessionUser) return;
+      currentSessionUser.name = document.getElementById('profName').value.trim();
+      currentSessionUser.dob = document.getElementById('profDob').value;
+      currentSessionUser.age = calculateAge(currentSessionUser.dob);
+      currentSessionUser.department = document.getElementById('profDept').value.trim();
+      currentSessionUser.emergencyContactName = document.getElementById('profEmergName').value.trim();
+      currentSessionUser.emergencyContactPhone = document.getElementById('profEmergPhone').value.trim();
+
+      localStorage.setItem('medicare_active_session', JSON.stringify(currentSessionUser));
+      syncCurrentUserData();
+      alert("✅ Profile updated successfully!");
+    }
+
+    function previewProfileImage(e) {
+      const file = e.target.files[0];
+      if (file && currentSessionUser) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          currentSessionUser.avatar = evt.target.result;
+          document.getElementById('profileImgPreview').src = evt.target.result;
+          document.getElementById('dashAvatar').src = evt.target.result;
+          document.getElementById('sidebarAvatar').src = evt.target.result;
+          localStorage.setItem('medicare_active_session', JSON.stringify(currentSessionUser));
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    /* ----------------------------------------------------
+       ADVANCED QUESTION-UNDERSTANDING AI ENGINE
+    ---------------------------------------------------- */
+    function setQuickInput(text) {
+      document.getElementById('problemInputText').value = text;
+    }
+
+    function handleProblemDiagnosis(e) {
+      if(e) e.preventDefault();
+      const input = document.getElementById('problemInputText').value.trim();
+      const outputBox = document.getElementById('aiResponseContainer');
+      const badge = document.getElementById('aiStatusBadge');
+      const feedbackSec = document.getElementById('feedbackSection');
+
+      if (!input) return;
+
+      badge.textContent = "AI Analyzing Query...";
+      badge.className = "text-[10px] font-bold bg-amber-500/10 text-amber-600 px-2 py-0.5 rounded-full";
+
+      setTimeout(() => {
+        let { html, plainAdvice } = understandAndGenerateRemedy(input.toLowerCase(), currentSelectedLanguage);
+        outputBox.innerHTML = html;
+        badge.textContent = "Cure Generated";
+        badge.className = "text-[10px] font-bold bg-emerald-500/10 text-emerald-600 px-2 py-0.5 rounded-full";
+
+        // Store active consultation data
+        userActiveConsultation.query = input;
+        userActiveConsultation.aiAdvice = plainAdvice;
+        
+        // Reveal Feedback Section
+        feedbackSec.classList.remove('hidden');
+      }, 400);
+    }
+
+    function submitFeedbackAndGenerateReport() {
+      const statusVal = document.getElementById('userStatusAfterRemedy').value;
+      const notesVal = document.getElementById('userFeedbackNotes').value.trim() || "Student followed AI recommendations.";
+
+      userActiveConsultation.postStatus = statusVal;
+      userActiveConsultation.userNotes = notesVal;
+      userActiveConsultation.hasReport = true;
+
+      const reportDate = new Date().toLocaleDateString('en-GB');
+
+      if (currentSessionUser) {
+        // Save isolated report for this specific user
+        localStorage.setItem(`medicare_user_report_${currentSessionUser.name}`, JSON.stringify(userActiveConsultation));
+
+        // ALSO SAVE TO ADMIN MASTER REPORT HUB (IF NOT ADMIN)
+        if (currentSessionUser.role !== "Super Admin") {
+          saveToAdminMasterReports({
+            studentName: currentSessionUser.name,
+            age: currentSessionUser.age,
+            department: currentSessionUser.department,
+            query: userActiveConsultation.query,
+            aiAdvice: userActiveConsultation.aiAdvice,
+            postStatus: userActiveConsultation.postStatus,
+            userNotes: userActiveConsultation.userNotes,
+            date: reportDate
+          });
+        }
+      }
+
+      updateReportFields();
+      switchTab('reports');
+      alert("✅ Feedback logged! Your personal Wellness Summary Report is now generated and ready to download/print.");
+    }
+
+    function saveToAdminMasterReports(reportObj) {
+      let masterReports = JSON.parse(localStorage.getItem('medicare_admin_master_reports')) || [];
+      masterReports.unshift(reportObj);
+      localStorage.setItem('medicare_admin_master_reports', JSON.stringify(masterReports));
+      renderAdminMasterReports();
+    }
+
+    function renderAdminMasterReports() {
+      const tbody = document.getElementById('adminAllReportsTableBody');
+      const badge = document.getElementById('adminReportsCountBadge');
+      let masterReports = JSON.parse(localStorage.getItem('medicare_admin_master_reports')) || [];
+
+      if (badge) badge.textContent = masterReports.length;
+      if (!tbody) return;
+
+      if (masterReports.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">No student consultation reports submitted yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = masterReports.map((r, index) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+          <td class="p-3 text-slate-400 font-mono">${index + 1}</td>
+          <td class="p-3 font-bold text-slate-800 dark:text-white">${r.studentName}</td>
+          <td class="p-3 text-slate-600 dark:text-slate-300 font-semibold">${r.age} Yrs &bull; ${r.department}</td>
+          <td class="p-3 font-semibold text-rose-600 dark:text-rose-400 max-w-[150px] truncate" title="${r.query}">"${r.query}"</td>
+          <td class="p-3 text-slate-600 dark:text-slate-300 max-w-[180px] truncate" title="${r.aiAdvice}">${r.aiAdvice}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600">${r.postStatus}</span></td>
+          <td class="p-3 text-slate-700 dark:text-slate-300 italic max-w-[150px] truncate" title="${r.userNotes}">${r.userNotes}</td>
+          <td class="p-3 font-mono text-slate-500">${r.date}</td>
+        </tr>
+      `).join('');
+    }
+
+    function clearAdminReports() {
+      if (confirm("Are you sure you want to clear all student wellness reports history?")) {
+        localStorage.removeItem('medicare_admin_master_reports');
+        renderAdminMasterReports();
+      }
+    }
+
+    function understandAndGenerateRemedy(query, lang) {
+      let topic = "general";
+      if (query.includes('headache') || query.includes('thalai') || query.includes('head pain')) topic = "headache";
+      else if (query.includes('focus') || query.includes('concentrat') || query.includes('padikka') || query.includes('study')) topic = "focus";
+      else if (query.includes('sleep') || query.includes('insomnia') || query.includes('thookam') || query.includes('restless')) topic = "sleep";
+      else if (query.includes('stress') || query.includes('tension') || query.includes('bayama') || query.includes('pressure')) topic = "stress";
+      else if (query.includes('overthink') || query.includes('yosichu') || query.includes('thoughts')) topic = "overthinking";
+      else if (query.includes('anger') || query.includes('angry') || query.includes('kovam')) topic = "anger";
+      else if (query.includes('lonel') || query.includes('isolated') || query.includes('thaniya') || query.includes('alone')) topic = "loneliness";
+      else if (query.includes('acidity') || query.includes('gas') || query.includes('stomach') || query.includes('burning')) topic = "acidity";
+      else if (query.includes('cold') || query.includes('cough') || query.includes('sali') || query.includes('irumal') || query.includes('throat')) topic = "cold";
+      else if (query.includes('tired') || query.includes('fatigue') || query.includes('sorvu') || query.includes('energy')) topic = "fatigue";
+
+      let plainAdvice = "Hydration, regular sleep, and mindfulness care.";
+
+      if (lang === 'ta') { // TAMIL
+        switch(topic) {
+          case 'headache':
+            plainAdvice = "குடிநீர் 500 மிலி பருகவும், 20 நிமிடம் அமைதியான அறையில் ஓய்வு, சுக்கு மல்லி காபி.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-amber-600"><i class="fa-solid fa-head-side-virus"></i> தலைவலிக்கான பிரத்யேக தீர்வுகள்:</h5>
+                  <p><strong>காரணம்:</strong> நீர்ச்சத்து குறைவு, தொடர் மொபைல்/கணினி திரை பயன்பாடு அல்லது மன அழுத்தம்.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>உடனடியாக 500 மிலி தண்ணீர் குடியுங்கள்.</li>
+                    <li>வெளிச்சம் குறைவான அமைதியான அறையில் 20 நிமிடம் கண்களை மூடி ஓய்வெடுக்கவும்.</li>
+                    <li>சுக்கு மல்லி காபி அல்லது லேசான இஞ்சி டீ குடிப்பது நரம்புகளை ரிலாக்ஸ் செய்யும்.</li>
+                    <li>நெற்றியில் லேசாக விரல்களால் வட்ட வடிவில் மசாஜ் செய்யவும்.</li>
+                  </ul>
+                </div>`
+            };
+          case 'focus':
+            plainAdvice = "25/5 Pomodoro முறை, மொபைல் DND, தொடங்குவதற்கு முன் 2 நிமிட மூச்சுப்பயிற்சி.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-indigo-600"><i class="fa-solid fa-bullseye"></i> படிப்பில் கவனம் (Focus) அதிகரிக்க வழிமுறைகள்:</h5>
+                  <p><strong>காரணம்:</strong> கவனச்சிதறல், தூக்கமின்மை அல்லது பல வேலைகளை ஒரே நேரத்தில் செய்வது.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>25 நிமிடம் படிப்பு + 5 நிமிடம் ஓய்வு (Pomodoro முறை) பின்பற்றுங்கள்.</li>
+                    <li>படிக்கும் போது செல்போனை 'Do Not Disturb' செய்து தூர வைக்கவும்.</li>
+                    <li>படிக்கும் இடத்தை சுத்தமாக வைத்துவிட்டு, மிக முக்கியமான 1 பாடத்தை மட்டும் தேர்வு செய்யவும்.</li>
+                    <li>படிப்பைத் தொடங்கும் முன் 2 நிமிடம் ஆழமான மூச்சுப் பயிற்சி செய்யவும்.</li>
+                  </ul>
+                </div>`
+            };
+          case 'sleep':
+            plainAdvice = "படுக்கைக்கு 30 நிமிடம் முன் திரை நிறுத்தம், வெதுவெதுப்பான பால், அறை காற்றோட்டம்.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-purple-600"><i class="fa-solid fa-moon"></i> ஆழ்ந்த தூக்கத்திற்கான வழிமுறைகள்:</h5>
+                  <p><strong>காரணம்:</strong> இரவு நேர மொபைல் பயன்பாடு, அதிக காபின் அல்லது அதிக சிந்தனை.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>தூங்குவதற்கு 30 நிமிடம் முன்பு மொபைல் மற்றும் லேப்டாப் பயன்பாட்டை நிறுத்துங்கள்.</li>
+                    <li>படுக்கைக்கு செல்லும் முன் வெதுவெதுப்பான பால் அல்லது தண்ணீர் அருந்துங்கள்.</li>
+                    <li>மனதில் ஓடும் எண்ணங்களை ஒரு டைரியில் எழுதி வைத்துவிட்டு படுக்க செல்லவும்.</li>
+                    <li>அறை வெளிச்சத்தை குறைத்து காற்றோட்டமாக வையுங்கள்.</li>
+                  </ul>
+                </div>`
+            };
+          case 'stress':
+          case 'overthinking':
+            plainAdvice = "4-7-8 ஆழமான மூச்சுப் பயிற்சி, நண்பரிடம் பகிர்தல், 15 நிமிடம் அமைதியான இசை.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-teal-500/10 border border-teal-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-teal-600"><i class="fa-solid fa-wind"></i> மன அழுத்தம் & ஓவர்திங்கிங் குறைக்க:</h5>
+                  <p><strong>காரணம்:</strong> எதிர்காலம் பற்றிய பயம், தேர்வுகள் அல்லது கட்டுப்பாட்டில் இல்லாத விஷயங்களை யோசிப்பது.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>4-7-8 ஆழமான மூச்சுப் பயிற்சி (4 வினாடி உள்வாங்கி, 7 வினாடி நிறுத்தி, 8 வினாடி வெளிவிடுங்கள்).</li>
+                    <li>உங்கள் கட்டுப்பாட்டில் உள்ள விஷயங்களை மட்டும் பட்டியலிட்டு அதில் கவனம் செலுத்துங்கள்.</li>
+                    <li>நம்பகமான நண்பர் அல்லது வழிகாட்டியிடம் உங்கள் உணர்வுகளை மனம் திறந்து பேசுங்கள்.</li>
+                    <li>15 நிமிடம் அமைதியான இசை அல்லது இயற்கை ஒலிகளைக் கேளுங்கள்.</li>
+                  </ul>
+                </div>`
+            };
+          case 'acidity':
+            plainAdvice = "குளிர்ந்த மோர், சீரகத் தண்ணீர், கார உணவுகளைத் தவிர்த்தல்.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-rose-600"><i class="fa-solid fa-fire-flame-curved"></i> நெஞ்செரிச்சல் & அஜீரணம் தீர்வுகள்:</h5>
+                  <p><strong>காரணம்:</strong> நேரம் தவறிய உணவு, அதிக காரம் அல்லது டீ/காபி அதிகமாக குடிப்பது.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>குளிர்ந்த மோர் அல்லது இளநீர் குடிப்பது வயிற்று எரிச்சலை உடனடியாக தணிக்கும்.</li>
+                    <li>சீரகத் தண்ணீர் அல்லது பெருங்காய கலந்த வெதுவெதுப்பான நீர் குடிக்கவும்.</li>
+                    <li>சாப்பிட்ட உடனே படுக்காமல் 30 நிமிடம் உட்கார்ந்திருக்கவும் அல்லது மெதுவாக நடக்கவும்.</li>
+                  </ul>
+                </div>`
+            };
+          default:
+            plainAdvice = "தினசரி 2.5 லிட்டர் குடிநீர், 7-8 மணிநேர தூக்கம், நேரத்திற்கு சத்தான உணவு.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-emerald-600"><i class="fa-solid fa-circle-check"></i> ஆரோக்கிய வழிகாட்டல்:</h5>
+                  <p>தினசரி 2.5 லிட்டர் தண்ணீர் அருந்துங்கள், 7-8 மணிநேரம் தடையற்ற தூக்கம் பெறுங்கள் மற்றும் நேரத்திற்கு ஆரோக்கியமான உணவை உட்கொள்ளுங்கள்.</p>
+                </div>`
+            };
+        }
+      }
+      else if (lang === 'tanglish') { // TANGLISH
+        switch(topic) {
+          case 'headache':
+            plainAdvice = "Drink 1 big glass water, cut screen light for 20 mins, drink ginger tea.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-amber-600"><i class="fa-solid fa-head-side-virus"></i> Headache Solutions (Tanglish):</h5>
+                  <p><strong>Reason:</strong> Dehydration, continuous mobile screen use, or stress.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>First 1 big glass water kudinga, dehydration naala common ah headache varum.</li>
+                    <li>Mobile/laptop screen light off pannitu dark room la 20 mins rest edunga.</li>
+                    <li>Mild ginger tea or sukku malli coffee relax panna romba help pannum.</li>
+                    <li>Forehead la mild massage pannikonga.</li>
+                  </ul>
+                </div>`
+            };
+          case 'focus':
+            plainAdvice = "25 min Pomodoro, phone on DND in another room, 2 min breathing.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-indigo-600"><i class="fa-solid fa-bullseye"></i> Focus & Study Improvement:</h5>
+                  <p><strong>Reason:</strong> Distractions, lack of proper rest, or multitasking.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>Pomodoro technique: 25 mins deep study + 5 mins phone-free break.</li>
+                    <li>Phone ah 'Do Not Disturb' pottu vera room la vainga.</li>
+                    <li>Iniki target panna vendiya top 1 subject mattum choose pannunga.</li>
+                    <li>Study start panrathuku munnadi 2 mins deep breathing pannunga.</li>
+                  </ul>
+                </div>`
+            };
+          case 'sleep':
+            plainAdvice = "Screen off 30 min before bed, warm milk, write down thoughts.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-purple-600"><i class="fa-solid fa-moon"></i> Sleep Better Tips:</h5>
+                  <p><strong>Reason:</strong> Late night phone scrolling, blue light, or overthinking.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>Bed ku porathukku 30 mins munnadi phone and laptop screen off pannidunga.</li>
+                    <li>Warm milk or warm water kudinga.</li>
+                    <li>Mind la irukra worries ah oru note la eluthittu thoonga poonga.</li>
+                    <li>Room ah dark & quiet ah vechikonga.</li>
+                  </ul>
+                </div>`
+            };
+          case 'stress':
+          case 'overthinking':
+            plainAdvice = "4-7-8 Breathing, talk to close friends, 15 min music.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-teal-500/10 border border-teal-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-teal-600"><i class="fa-solid fa-wind"></i> Stress & Overthinking Relief:</h5>
+                  <p><strong>Reason:</strong> Academic pressure, fear of exams, or future worries.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>Try 4-7-8 Breathing: Inhale 4s, Hold 7s, Exhale 8s.</li>
+                    <li>Unga control la irukra things mattum list out panni athula focus pannunga.</li>
+                    <li>Close friend or trusted person kitta unga thoughts share pannunga.</li>
+                    <li>15 mins relaxing music or peaceful walking ponga.</li>
+                  </ul>
+                </div>`
+            };
+          default:
+            plainAdvice = "Stay hydrated (2.5L water), take 7-8 hours sleep, eat healthy meals.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-emerald-600"><i class="fa-solid fa-circle-check"></i> Wellness Care:</h5>
+                  <p>Stay well hydrated (minimum 2.5L water per day), take 7-8 hours sleep, and eat healthy meals on time!</p>
+                </div>`
+            };
+        }
+      }
+      else { // ENGLISH
+        switch(topic) {
+          case 'headache':
+            plainAdvice = "Drink 500ml water, dim lights for 20 mins, sip ginger tea, apply cool compress.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-amber-600"><i class="fa-solid fa-head-side-virus"></i> Headache Solutions:</h5>
+                  <p><strong>Cause:</strong> Dehydration, prolonged digital screen exposure, or tension.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>Drink 500ml of room-temperature water immediately.</li>
+                    <li>Dim room lights and avoid all screens for at least 20 minutes.</li>
+                    <li>Sip warm ginger tea or dry-ginger herbal brew to relax tension.</li>
+                    <li>Apply a cool compress across your forehead and temples.</li>
+                  </ul>
+                </div>`
+            };
+          case 'focus':
+            plainAdvice = "25/5 Pomodoro study intervals, phone on DND in another room, 2-min breath focus.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-indigo-600"><i class="fa-solid fa-bullseye"></i> Focus & Attention Recovery:</h5>
+                  <p><strong>Cause:</strong> Cognitive overload, fatigue, or digital interruptions.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>Adopt the 25/5 Pomodoro method (25 mins focus, 5 mins screen-free break).</li>
+                    <li>Place smartphones on 'Do Not Disturb' in another room.</li>
+                    <li>Select only ONE high-priority subject to complete first.</li>
+                    <li>Practice 2 minutes of focused breath counting before starting.</li>
+                  </ul>
+                </div>`
+            };
+          case 'sleep':
+            plainAdvice = "Screen disconnect 30 mins before bed, progressive relaxation, dark room.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-purple-600"><i class="fa-solid fa-moon"></i> Sleep Optimization:</h5>
+                  <p><strong>Cause:</strong> Blue light exposure, late-night caffeine, or racing thoughts.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>Disconnect from all screens 30 minutes before bedtime.</li>
+                    <li>Write down lingering thoughts or tomorrow's to-dos in a journal.</li>
+                    <li>Ensure your room is cool, well-ventilated, and completely dark.</li>
+                    <li>Practice slow progressive muscle relaxation in bed.</li>
+                  </ul>
+                </div>`
+            };
+          case 'stress':
+          case 'overthinking':
+            plainAdvice = "4-7-8 Breathing, discuss with trusted mentor/peer, 15-min nature walk.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-teal-500/10 border border-teal-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-teal-600"><i class="fa-solid fa-wind"></i> Stress & Overthinking Management:</h5>
+                  <p><strong>Cause:</strong> Academic deadlines, exam anxiety, or uncontrollable worries.</p>
+                  <ul class="list-disc list-inside space-y-1">
+                    <li>Use 4-7-8 Breathing (Inhale 4s, Hold 7s, Exhale 8s) to reset nerves.</li>
+                    <li>List only the actionable items within your direct control.</li>
+                    <li>Talk through feelings with a trusted peer, mentor, or counsellor.</li>
+                    <li>Take a 15-minute nature walk without listening to lectures.</li>
+                  </ul>
+                </div>`
+            };
+          default:
+            plainAdvice = "Maintain consistent hydration (2.5L daily), protect 7-8 hours of sleep, and take structured study breaks.";
+            return {
+              plainAdvice,
+              html: `
+                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-slate-800 dark:text-slate-200 space-y-2">
+                  <h5 class="font-bold text-emerald-600"><i class="fa-solid fa-circle-check"></i> General Wellness Tip:</h5>
+                  <p>Maintain consistent hydration (2.5L daily), protect 7-8 hours of sleep, and take structured breaks between studies.</p>
+                </div>`
+            };
+        }
+      }
+    }
+
+    function renderWellnessTopics() {
+      const container = document.getElementById('topicsContainer');
+      if (!container) return;
+
+      container.innerHTML = WELLNESS_TOPICS.map((topic) => `
+        <div class="bg-white dark:bg-darkCard p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl ${topic.color} flex items-center justify-center text-lg">
+              <i class="fa-solid ${topic.icon}"></i>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 dark:text-white">${topic.title}</h4>
+          </div>
+          <ol class="space-y-2 text-xs text-slate-600 dark:text-slate-300 list-decimal list-inside leading-relaxed font-medium">
+            ${topic.points.map(pt => `<li>${pt}</li>`).join('')}
+          </ol>
+        </div>
+      `).join('');
+    }
+
+    /* ----------------------------------------------------
+       ADMIN LOGIN TRACKER (EXCLUDES ADMIN'S OWN LOGS)
+    ---------------------------------------------------- */
+    function renderAdminLogs() {
+      const tbody = document.getElementById('adminLoginTableBody');
+      const badge = document.getElementById('adminLiveCountBadge');
+      let logs = JSON.parse(localStorage.getItem('medicare_admin_login_logs')) || [];
+
+      if (badge) badge.textContent = logs.length;
+      if (!tbody) return;
+
+      if (logs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">No student login history recorded yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = logs.map((log, index) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+          <td class="p-3 text-slate-400 font-mono">${index + 1}</td>
+          <td class="p-3 font-bold text-slate-800 dark:text-white">${log.name}</td>
+          <td class="p-3 font-mono text-slate-600 dark:text-slate-300">${log.dob || '--'}</td>
+          <td class="p-3 font-bold text-emerald-600">${log.age} Yrs</td>
+          <td class="p-3 text-slate-700 dark:text-slate-300 font-semibold">${log.department || 'Medical Electronics'}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-brand-500/10 text-brand-600 uppercase">${log.lang}</span></td>
+          <td class="p-3 font-mono text-slate-700 dark:text-slate-300 font-bold">${log.loginTime}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${log.role === 'Super Admin' ? 'bg-amber-500/10 text-amber-600' : 'bg-emerald-500/10 text-emerald-600'}">${log.role}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function clearAdminLogs() {
+      if (confirm("Are you sure you want to clear all admin login tracking history?")) {
+        localStorage.removeItem('medicare_admin_login_logs');
+        renderAdminLogs();
+      }
+    }
+
+    /* ----------------------------------------------------
+       MEDICINES MANAGEMENT
+    ---------------------------------------------------- */
+    function renderMedicines() {
+      const container = document.getElementById('medicinesListContainer');
+      const dashList = document.getElementById('dashMedList');
+      const pendingBadge = document.getElementById('medPendingCountBadge');
+
+      if (!currentSessionUser) return;
+      const userMeds = currentSessionUser.medicines || [];
+
+      const pendingCount = userMeds.filter(m => m.status === 'Pending').length;
+      if (pendingBadge) pendingBadge.textContent = pendingCount;
+
+      if (container) {
+        if (userMeds.length === 0) {
+          container.innerHTML = `
+            <div class="col-span-full py-8 text-center text-slate-400 text-xs bg-white dark:bg-darkCard rounded-3xl border border-slate-100 dark:border-slate-800">
+              <i class="fa-solid fa-prescription-bottle text-2xl mb-2"></i>
+              <p>No prescriptions scheduled. Click "+ Add New Medicine" if you want to set reminders.</p>
+            </div>
+          `;
+        } else {
+          container.innerHTML = userMeds.map(m => `
+            <div class="bg-white dark:bg-darkCard p-5 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl ${m.status === 'Taken' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-brand-500/10 text-brand-500'} flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-capsules"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-slate-900 dark:text-white text-sm">${m.name}</h4>
+                    <p class="text-xs text-slate-400 font-semibold">${m.dosage} &bull; ${m.frequency}</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${m.status === 'Taken' ? 'bg-emerald-500/10 text-emerald-600' : 'bg-amber-500/10 text-amber-600'}">
+                  ${m.status}
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                <span class="font-mono text-slate-500"><i class="fa-regular fa-clock mr-1"></i> ${m.time}</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="toggleMedicineStatus(${m.id})" class="px-3 py-1.5 rounded-lg text-xs font-bold ${m.status === 'Taken' ? 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300' : 'bg-emerald-600 text-white hover:bg-emerald-700'} transition">
+                    ${m.status === 'Taken' ? 'Undo' : 'Mark Taken'}
+                  </button>
+                  <button type="button" onclick="deleteMedicine(${m.id})" class="p-1.5 text-slate-400 hover:text-red-500"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      if (dashList) {
+        if (userMeds.length === 0) {
+          dashList.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">No medicines scheduled.</p>`;
+        } else {
+          dashList.innerHTML = userMeds.slice(0, 3).map(m => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/50 text-xs">
+              <div class="flex items-center gap-2 truncate">
+                <i class="fa-solid fa-pills ${m.status === 'Taken' ? 'text-emerald-500' : 'text-amber-500'}"></i>
+                <span class="font-bold text-slate-800 dark:text-slate-200 truncate">${m.name}</span>
+              </div>
+              <span class="font-mono text-[11px] text-slate-400">${m.time}</span>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function toggleMedicineStatus(id) {
+      if (!currentSessionUser) return;
+      currentSessionUser.medicines = currentSessionUser.medicines.map(m => {
+        if (m.id === id) m.status = m.status === 'Taken' ? 'Pending' : 'Taken';
+        return m;
+      });
+      localStorage.setItem('medicare_active_session', JSON.stringify(currentSessionUser));
+      renderMedicines();
+    }
+
+    function openAddMedicineModal() {
+      document.getElementById('medModalTitle').textContent = "Add Scheduled Medicine";
+      document.getElementById('medEditId').value = "";
+      document.getElementById('medName').value = "";
+      document.getElementById('medDosage').value = "";
+      document.getElementById('medTime').value = "09:00";
+      document.getElementById('medicineModal').classList.remove('hidden');
+    }
+
+    function closeMedicineModal() {
+      document.getElementById('medicineModal').classList.add('hidden');
+    }
+
+    function handleSaveMedicine(e) {
+      e.preventDefault();
+      if (!currentSessionUser) return;
+
+      const name = document.getElementById('medName').value;
+      const dosage = document.getElementById('medDosage').value;
+      const time = document.getElementById('medTime').value;
+      const frequency = document.getElementById('medFrequency').value;
+
+      if (!currentSessionUser.medicines) currentSessionUser.medicines = [];
+
+      currentSessionUser.medicines.push({
+        id: Date.now(),
+        name,
+        dosage,
+        time,
+        frequency,
+        status: "Pending"
+      });
+
+      localStorage.setItem('medicare_active_session', JSON.stringify(currentSessionUser));
+      closeMedicineModal();
+      renderMedicines();
+    }
+
+    function deleteMedicine(id) {
+      if (!currentSessionUser) return;
+      if (confirm("Delete this medicine reminder?")) {
+        currentSessionUser.medicines = currentSessionUser.medicines.filter(m => m.id !== id);
+        localStorage.setItem('medicare_active_session', JSON.stringify(currentSessionUser));
+        renderMedicines();
+      }
+    }
+
+    /* ----------------------------------------------------
+       EMERGENCY SOS
+    ---------------------------------------------------- */
+    function triggerEmergencyAlert(reason) {
+      const contact = currentSessionUser ? currentSessionUser.emergencyContactName : "Medical Center";
+      const phone = currentSessionUser ? currentSessionUser.emergencyContactPhone : "--";
+
+      document.getElementById('sosModalMessage').textContent = `Signal: "${reason}". Dispatched to ${contact} (${phone}).`;
+      document.getElementById('sosModal').classList.remove('hidden');
+    }
+
+    function dismissEmergencyAlert() {
+      document.getElementById('sosModal').classList.add('hidden');
+    }
+
+    function printHealthReport() { window.print(); }
+
+    function switchTab(tabId) {
+      // SECURITY CHECK: PREVENT NON-ADMIN ACCESS TO ADMIN TABS
+      if ((tabId === 'adminTracker' || tabId === 'adminMasterReports') && (!currentSessionUser || currentSessionUser.role !== 'Super Admin')) {
+        alert("🔒 Access Denied! Only AAKASHH S (Super Admin) can view this Hub.");
+        return;
+      }
+
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.remove('bg-brand-500', 'text-white', 'dark:bg-brand-600');
+        el.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+      });
+
+      const targetContent = document.getElementById('tab-' + tabId);
+      if (targetContent) targetContent.classList.remove('hidden');
+
+      const targetBtn = document.querySelector(`.nav-item[data-target="${tabId}"]`);
+      if (targetBtn) {
+        targetBtn.classList.add('bg-brand-500', 'text-white', 'dark:bg-brand-600');
+        targetBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800');
+      }
+
+      const titles = {
+        dashboard: "Dashboard Overview",
+        aiCureDesk: "AI Doctor & Home Remedies",
+        wellnessGuides: "10 Core Mental Wellness Guides",
+        medicines: "Medicine Schedule & Reminders",
+        emergency: "Emergency SOS Command Center",
+        profile: "Patient Profile",
+        reports: "My Wellness Report",
+        adminMasterReports: "All Student Consultation Reports Hub",
+        adminTracker: "Admin Live Login Tracker",
+        settings: "System Settings"
+      };
+      document.getElementById('currentTabTitle').textContent = titles[tabId] || "MediCare AI";
+
+      const sidebar = document.getElementById('sidebar');
+      if (window.innerWidth < 768 && sidebar && !sidebar.classList.contains('-translate-x-full')) {
+        sidebar.classList.add('-translate-x-full');
+      }
+
+      if (tabId === 'adminTracker') {
+        renderAdminLogs();
+      }
+      if (tabId === 'adminMasterReports') {
+        renderAdminMasterReports();
+      }
+    }
+
+    function toggleMobileSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('mc_dark', isDark ? 'true' : 'false');
+      const icon = document.getElementById('themeToggleIcon');
+      if (icon) icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const clockEl = document.getElementById('topbarClock');
+      if (clockEl) clockEl.textContent = now.toLocaleTimeString();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setInterval(updateLiveClock, 1000);
+      updateLiveClock();
+
+      if (localStorage.getItem('mc_dark') === 'true') {
+        document.documentElement.classList.add('dark');
+        const icon = document.getElementById('themeToggleIcon');
+        if (icon) icon.className = 'fa-solid fa-sun';
+      }
+
+      const savedSession = JSON.parse(localStorage.getItem('medicare_active_session'));
+      if (savedSession) {
+        currentSessionUser = savedSession;
+        currentSelectedLanguage = savedSession.lang || 'en';
+        showApp();
+      } else {
+        document.getElementById('welcomeView').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
